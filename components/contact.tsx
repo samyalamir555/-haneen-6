@@ -23,21 +23,23 @@ export function Contact() {
       id="contact"
       className="relative isolate scroll-mt-24 overflow-hidden"
     >
-      <ContactShapes />
       <div className="mx-auto flex max-w-7xl flex-col items-center px-5 pb-20 pt-24 text-center md:px-8 md:pb-24 md:pt-32">
         <Reveal>
           <p className="eyebrow">{copy.eyebrow}</p>
         </Reveal>
 
         <Reveal delay={90} className="mt-8">
-          <h2 className="font-display uppercase leading-[0.92] tracking-[-0.02em]">
-            <ExtrudeText className="block text-[clamp(2.1rem,9.4vw,8.25rem)]">
-              {copy.headingTop}
-            </ExtrudeText>
-            <span className="text-outline mt-[0.28em] block italic text-[clamp(2.1rem,9.4vw,8.25rem)] md:mt-[0.18em]">
-              {copy.headingBottom}
-            </span>
-          </h2>
+          <div className="relative">
+            <h2 className="font-display uppercase leading-[0.92] tracking-[-0.02em]">
+              <ExtrudeText className="block text-[clamp(2.1rem,9.4vw,8.25rem)]">
+                {copy.headingTop}
+              </ExtrudeText>
+              <span className="text-outline mt-[0.28em] block italic text-[clamp(2.1rem,9.4vw,8.25rem)] md:mt-[0.18em]">
+                {copy.headingBottom}
+              </span>
+            </h2>
+            <ContactShapes />
+          </div>
         </Reveal>
 
         <Reveal delay={160}>

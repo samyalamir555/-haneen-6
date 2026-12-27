@@ -9,7 +9,7 @@ type ShapeProps = {
 
 function Shape({ className, delay = '0s', tilt = '0deg', children }: ShapeProps) {
   return (
-    <div aria-hidden="true" className={`pointer-events-none absolute ${className}`}>
+    <div aria-hidden="true" className={`pointer-events-none absolute -z-10 ${className}`}>
       <div className="origin-center scale-[0.66] opacity-75 [filter:drop-shadow(0_18px_26px_rgba(5,3,12,0.6))] md:scale-100 md:opacity-90">
         <div className="bg-float" style={{ '--bg-delay': delay, '--bg-tilt': tilt } as CSSProperties}>
           {children}
@@ -20,36 +20,6 @@ function Shape({ className, delay = '0s', tilt = '0deg', children }: ShapeProps)
 }
 
 /* ---------- objects ---------- */
-
-function LightBulb() {
-  return (
-    <svg viewBox="0 0 84 122" className="h-[104px] w-[72px]" fill="none">
-      <defs>
-        <radialGradient id="shBulbGlass" cx="0.36" cy="0.3" r="0.8">
-          <stop offset="0" stopColor="#ffffff" />
-          <stop offset="0.2" stopColor="#d9f8ff" />
-          <stop offset="0.5" stopColor="#63e4ff" />
-          <stop offset="0.82" stopColor="#2e7fc7" />
-          <stop offset="1" stopColor="#132a63" />
-        </radialGradient>
-        <linearGradient id="shBulbMetal" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#241356" />
-          <stop offset="0.45" stopColor="#b79cff" />
-          <stop offset="1" stopColor="#170e3a" />
-        </linearGradient>
-      </defs>
-      <circle cx="42" cy="46" r="36" fill="#63e4ff" opacity="0.16" />
-      <circle cx="42" cy="44" r="29" fill="url(#shBulbGlass)" opacity="0.9" />
-      <ellipse cx="32" cy="32" rx="6.5" ry="10" transform="rotate(-24 32 32)" fill="#ffffff" opacity="0.6" />
-      <path d="M33 47 C36 39 48 39 51 47" stroke="#fff2c2" strokeWidth="2.2" strokeLinecap="round" opacity="0.95" />
-      <rect x="38" y="62" width="8" height="10" fill="#8d5cff" opacity="0.55" />
-      <rect x="32" y="72" width="20" height="9" rx="3" fill="url(#shBulbMetal)" />
-      <rect x="31" y="81" width="22" height="7" rx="3.5" fill="url(#shBulbMetal)" opacity="0.85" />
-      <rect x="33" y="88" width="18" height="7" rx="3.5" fill="url(#shBulbMetal)" opacity="0.7" />
-      <rect x="37" y="95" width="10" height="7" rx="3.5" fill="#1b1140" />
-    </svg>
-  )
-}
 
 function Prism() {
   return (
@@ -105,36 +75,6 @@ function PictureFrame() {
           }}
         />
       </div>
-    </div>
-  )
-}
-
-function DesignScreen() {
-  return (
-    <div style={{ perspective: '700px' }}>
-      <div
-        className="relative h-[58px] w-[86px] rounded-[9px] p-[5px]"
-        style={{
-          transform: 'rotateY(22deg) rotateX(-6deg)',
-          background: 'linear-gradient(150deg,#d9f8ff 0%,#63e4ff 32%,#8253ff 78%,#2a1364 100%)',
-          boxShadow:
-            '-5px 7px 0 0 rgba(23,14,58,0.9), -16px 20px 26px -10px rgba(99,228,255,0.55)',
-        }}
-      >
-        <div
-          className="relative h-full w-full overflow-hidden rounded-[5px]"
-          style={{ background: 'linear-gradient(160deg,#0d0720,#150d2e)' }}
-        >
-          <span className="absolute left-[7px] top-[7px] size-[13px] rounded-full bg-[linear-gradient(140deg,#63e4ff,#8253ff)]" />
-          <span className="absolute left-[25px] top-[9px] h-[3px] w-[34px] rounded-full bg-foreground/60" />
-          <span className="absolute left-[25px] top-[16px] h-[3px] w-[22px] rounded-full bg-aqua/60" />
-          <span className="absolute inset-x-[7px] bottom-[7px] h-[12px] rounded-[3px] bg-[linear-gradient(90deg,rgba(130,83,255,0.75),rgba(99,228,255,0.45))]" />
-        </div>
-      </div>
-      <div
-        className="mx-auto mt-[3px] h-[7px] w-[26px] rounded-b-[5px]"
-        style={{ background: 'linear-gradient(180deg,#b79cff,#3a2480)' }}
-      />
     </div>
   )
 }
@@ -275,54 +215,46 @@ function Envelope() {
 
 /* ---------- per-section compositions ---------- */
 
+const beside = 'top-1/2 -translate-y-1/2'
+
 export function AboutShapes() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-      <Shape className="right-3 top-4 md:right-16 md:top-8" delay="-7s" tilt="3deg">
-        <Prism />
-      </Shape>
-      <Shape className="bottom-4 left-3 md:bottom-10 md:left-16" delay="-11s" tilt="-2deg">
-        <LightBulb />
-      </Shape>
-    </div>
+    <Shape className={`left-full ${beside} ml-3 md:ml-8`} delay="-7s" tilt="3deg">
+      <Prism />
+    </Shape>
   )
 }
 
 export function WorkShapes() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-      <Shape className="left-3 top-4 md:left-16 md:top-8" delay="-4s" tilt="-3deg">
-        <PictureFrame />
-      </Shape>
-      <Shape className="bottom-4 right-3 md:bottom-10 md:right-16" delay="-9s" tilt="2deg">
-        <DesignScreen />
-      </Shape>
-    </div>
+    <Shape className={`left-full ${beside} ml-2 md:ml-8`} delay="-4s" tilt="-3deg">
+      <PictureFrame />
+    </Shape>
   )
 }
 
 export function ToolkitShapes() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-      <Shape className="right-3 top-4 md:right-16 md:top-8" delay="-3s" tilt="3deg">
+    <>
+      <Shape className={`right-full ${beside} mr-2 md:mr-10`} delay="-3s" tilt="3deg">
         <ColorWheel />
       </Shape>
-      <Shape className="bottom-4 left-3 md:bottom-10 md:left-16" delay="-8s" tilt="-2deg">
+      <Shape className={`left-full ${beside} ml-2 md:ml-10`} delay="-8s" tilt="-2deg">
         <SwatchFan />
       </Shape>
-    </div>
+    </>
   )
 }
 
 export function ContactShapes() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-      <Shape className="right-3 top-4 md:right-16 md:top-10" delay="-6s" tilt="3deg">
+    <>
+      <Shape className={`right-full ${beside} mr-2 md:mr-10`} delay="-6s" tilt="3deg">
         <Envelope />
       </Shape>
-      <Shape className="bottom-4 left-3 md:bottom-12 md:left-16" delay="-11s" tilt="-3deg">
+      <Shape className={`left-full ${beside} ml-2 md:ml-10`} delay="-11s" tilt="-3deg">
         <PaperPlane />
       </Shape>
-    </div>
+    </>
   )
 }

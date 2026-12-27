@@ -31,16 +31,18 @@ export function Work() {
 
   return (
     <section id="work" className="relative isolate scroll-mt-24 overflow-hidden py-24 md:py-32">
-      <WorkShapes />
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal className="flex flex-col items-center gap-5 text-center">
           <p className="eyebrow">{copy.eyebrow}</p>
-          <h2 className="flex flex-col items-center font-display uppercase leading-[0.86] tracking-[-0.02em]">
-            <ExtrudeText className="text-[clamp(2rem,10.2vw,8.75rem)]">{copy.headingTop}</ExtrudeText>
-            <span className="text-outline -mt-[0.08em] translate-x-[2%] text-[clamp(2rem,10.2vw,8.75rem)] italic leading-[0.9]">
-              {copy.headingBottom}
-            </span>
-          </h2>
+          <div className="relative">
+            <h2 className="flex flex-col items-center font-display uppercase leading-[0.86] tracking-[-0.02em]">
+              <ExtrudeText className="text-[clamp(2rem,10.2vw,8.75rem)]">{copy.headingTop}</ExtrudeText>
+              <span className="text-outline -mt-[0.08em] translate-x-[2%] text-[clamp(2rem,10.2vw,8.75rem)] italic leading-[0.9]">
+                {copy.headingBottom}
+              </span>
+            </h2>
+            <WorkShapes />
+          </div>
           <p className="max-w-xl text-balance text-sm font-semibold uppercase leading-relaxed tracking-[0.12em] text-muted-foreground">
             {copy.intro}
           </p>

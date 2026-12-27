@@ -42,19 +42,21 @@ export function Toolkit() {
       id="toolkit"
       className="relative isolate scroll-mt-24 overflow-hidden py-24 md:py-32"
     >
-      <ToolkitShapes />
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="flex flex-col items-center gap-5 text-center">
           <Reveal className="flex flex-col items-center gap-5">
             <p className="eyebrow">{copy.eyebrow}</p>
-            <h2 className="font-display uppercase leading-[0.9] tracking-[-0.02em]">
-              <ExtrudeText className="block text-[clamp(2rem,5.6vw,4.75rem)]">
-                {copy.headingTop}
-              </ExtrudeText>
-              <span className="text-outline mt-[0.22em] block italic text-[clamp(2rem,5.6vw,4.75rem)]">
-                {copy.headingBottom}
-              </span>
-            </h2>
+            <div className="relative">
+              <h2 className="font-display uppercase leading-[0.9] tracking-[-0.02em]">
+                <ExtrudeText className="block text-[clamp(2rem,5.6vw,4.75rem)]">
+                  {copy.headingTop}
+                </ExtrudeText>
+                <span className="text-outline mt-[0.22em] block italic text-[clamp(2rem,5.6vw,4.75rem)]">
+                  {copy.headingBottom}
+                </span>
+              </h2>
+              <ToolkitShapes />
+            </div>
           </Reveal>
           <Reveal delay={100}>
             <p className="mx-auto max-w-md text-balance text-xs font-semibold uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">

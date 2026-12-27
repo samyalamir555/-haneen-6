@@ -208,7 +208,7 @@ const en: Dictionary = {
     email: 'Email Me',
     whatsapp: 'Let’s talk on WhatsApp',
     backToTop: 'Back to top ↑',
-    footerName: 'Samy El Amir',
+    footerName: 'Samy El Amir El Sherbiny',
   },
   hirePill: {
     short: 'Available for hire',

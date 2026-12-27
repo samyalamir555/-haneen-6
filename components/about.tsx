@@ -15,7 +15,6 @@ export function About() {
       id="about"
       className="relative isolate scroll-mt-24 overflow-hidden py-24 md:py-32"
     >
-      <AboutShapes />
       <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-center lg:gap-16">
         <Reveal className="mx-auto w-full max-w-sm lg:mx-0">
           <figure>
@@ -49,11 +48,14 @@ export function About() {
         <div className="flex flex-col gap-8">
           <Reveal className="flex flex-col gap-5">
             <p className="eyebrow">{copy.eyebrow}</p>
-            <h2 className="font-display leading-[0.85]">
-              <ExtrudeText className="text-[clamp(3.4rem,8.5vw,8.5rem)] uppercase tracking-[-0.03em]">
-                {copy.heading}
-              </ExtrudeText>
-            </h2>
+            <div className="relative w-fit">
+              <h2 className="font-display leading-[0.85]">
+                <ExtrudeText className="text-[clamp(3.4rem,8.5vw,8.5rem)] uppercase tracking-[-0.03em]">
+                  {copy.heading}
+                </ExtrudeText>
+              </h2>
+              <AboutShapes />
+            </div>
           </Reveal>
 
           <Reveal delay={100}>
