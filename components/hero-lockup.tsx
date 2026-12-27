@@ -47,12 +47,10 @@ export function HeroLockup({ lines, rtl = false }: { lines: [string, string]; rt
           <stop offset="0.5" stopColor="#9bc4f7" />
           <stop offset="1" stopColor="#7fb3f2" />
         </linearGradient>
-        <linearGradient id="lockup-hello" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#eafdff" />
-          <stop offset="0.28" stopColor="#9df2ff" />
-          <stop offset="0.58" stopColor="#63e4ff" />
-          <stop offset="0.84" stopColor="#4fc3ff" />
-          <stop offset="1" stopColor="#8b9bff" />
+        <linearGradient id="lockup-pearl" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="0.5" stopColor="#f5eeff" />
+          <stop offset="1" stopColor="#e8d9ff" />
         </linearGradient>
         <g id="lockup-letters" className="font-display">
           <text x="0" y="280" fontSize="228" letterSpacing="10.3">
@@ -80,7 +78,7 @@ export function HeroLockup({ lines, rtl = false }: { lines: [string, string]; rt
         </g>
       </g>
 
-      <g fill="url(#lockup-hello)" className="drop-shadow-[0_0_18px_rgba(99,228,255,0.4)]">
+      <g fill="url(#lockup-pearl)" className="drop-shadow-[0_0_14px_rgba(201,168,255,0.35)]">
         <g className="lockup-in" data-lockup="right" style={lockupDelay(320)}>
           <text
             className="font-sans"
@@ -109,6 +107,9 @@ export function HeroLockup({ lines, rtl = false }: { lines: [string, string]; rt
             Haneen El-Sherbeny
           </text>
         </g>
+      </g>
+
+      <g fill="#f5f0ff" className="drop-shadow-[0_0_9px_rgba(201,168,255,0.3)]">
         <g className="lockup-in" data-lockup="up" style={lockupDelay(600)}>
           <text
             className="font-sans"
@@ -133,6 +134,9 @@ export function HeroLockup({ lines, rtl = false }: { lines: [string, string]; rt
             {lines[1]}
           </text>
         </g>
+      </g>
+
+      <g fill="#e8d9ff" className="drop-shadow-[0_0_10px_rgba(201,168,255,0.32)]">
         <g className="lockup-in" data-lockup="right" style={lockupDelay(840)}>
           <text
             className="font-sans"
