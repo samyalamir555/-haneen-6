@@ -6,7 +6,7 @@ import { WhatsAppIcon } from '@/components/icons/whatsapp'
 import { useI18n } from '@/components/language-provider'
 import { Reveal } from '@/components/reveal'
 import { CONTACT_EMAIL, CV_PATH } from '@/lib/site'
-import { ContactShapes } from '@/components/section-shapes'
+import { ContactActionShape, ContactShapes } from '@/components/section-shapes'
 
 export function Contact() {
   const { dict } = useI18n()
@@ -49,7 +49,7 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={220} className="mt-10 w-full">
-          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap">
+          <div className="relative mx-auto flex w-full flex-col items-center justify-center gap-4 sm:w-fit sm:flex-row sm:flex-wrap">
             <a
               href={CV_PATH}
               download
@@ -76,6 +76,7 @@ export function Contact() {
               <WhatsAppIcon className="size-4" />
               <span>{copy.whatsapp}</span>
             </a>
+            <ContactActionShape />
           </div>
         </Reveal>
       </div>
