@@ -15,9 +15,8 @@ export function About() {
       id="about"
       className="relative isolate scroll-mt-24 overflow-hidden py-24 md:py-32"
     >
-      <AboutShapes />
       <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-center lg:gap-16">
-        <Reveal className="mx-auto w-full max-w-sm lg:mx-0">
+        <Reveal from="left" className="mx-auto w-full max-w-sm lg:mx-0">
           <figure>
             <div className="relative overflow-hidden rounded-[2rem] border border-aqua/30 bg-aqua/10 shadow-[0_0_90px_-24px_rgba(99,228,255,0.55)]">
               <img
@@ -47,16 +46,19 @@ export function About() {
         </Reveal>
 
         <div className="flex flex-col gap-8">
-          <Reveal className="flex flex-col gap-5">
+          <Reveal from="right" className="flex flex-col gap-5">
             <p className="eyebrow">{copy.eyebrow}</p>
-            <h2 className="font-display leading-[0.85]">
-              <ExtrudeText className="text-[clamp(3.4rem,8.5vw,8.5rem)] uppercase tracking-[-0.03em]">
-                {copy.heading}
-              </ExtrudeText>
-            </h2>
+            <div className="relative w-fit">
+              <h2 className="font-display leading-[0.85]">
+                <ExtrudeText className="text-[clamp(3.4rem,8.5vw,8.5rem)] uppercase tracking-[-0.03em]">
+                  {copy.heading}
+                </ExtrudeText>
+              </h2>
+              <AboutShapes />
+            </div>
           </Reveal>
 
-          <Reveal delay={100}>
+          <Reveal from="left" delay={120}>
             <div className="max-w-2xl space-y-4 text-sm font-medium leading-relaxed text-foreground/85 md:text-[15px]">
               <p>{copy.p1}</p>
               <p>{copy.p2}</p>
@@ -87,7 +89,7 @@ export function About() {
             </div>
           </Reveal>
 
-          <Reveal delay={240}>
+          <Reveal from="up" delay={260}>
             <dl className="grid gap-6 border-t border-border pt-7 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
                 <dt className="text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground">

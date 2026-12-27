@@ -10,6 +10,10 @@ const EXTRUDE_STEPS = [
   { dx: 1.2, dy: 1.2, fill: '#6131c5' },
 ]
 
+import type { CSSProperties } from 'react'
+
+const lockupDelay = (ms: number) => ({ '--lockup-delay': `${ms}ms` }) as CSSProperties
+
 export function HeroLockup({ lines, rtl = false }: { lines: [string, string]; rtl?: boolean }) {
   return (
     <svg
@@ -43,6 +47,11 @@ export function HeroLockup({ lines, rtl = false }: { lines: [string, string]; rt
           <stop offset="0.5" stopColor="#9bc4f7" />
           <stop offset="1" stopColor="#7fb3f2" />
         </linearGradient>
+        <linearGradient id="lockup-pearl" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="0.5" stopColor="#f5eeff" />
+          <stop offset="1" stopColor="#e8d9ff" />
+        </linearGradient>
         <g id="lockup-letters" className="font-display">
           <text x="0" y="280" fontSize="228" letterSpacing="10.3">
             POR
@@ -56,82 +65,100 @@ export function HeroLockup({ lines, rtl = false }: { lines: [string, string]; rt
       </defs>
 
       <g className="drop-shadow-[0_0_34px_rgba(160,120,255,0.26)]">
-        {EXTRUDE_STEPS.map((step) => (
-          <use
-            key={step.dx}
-            href="#lockup-letters"
-            fill={step.fill}
-            transform={`translate(${step.dx} ${step.dy})`}
-          />
-        ))}
-        <use href="#lockup-letters" fill="url(#lockup-violet)" />
+        <g className="lockup-in" data-lockup="up" style={lockupDelay(100)}>
+          {EXTRUDE_STEPS.map((step) => (
+            <use
+              key={step.dx}
+              href="#lockup-letters"
+              fill={step.fill}
+              transform={`translate(${step.dx} ${step.dy})`}
+            />
+          ))}
+          <use href="#lockup-letters" fill="url(#lockup-violet)" />
+        </g>
       </g>
 
-      <g fill="#ffffff">
-        <text
-          className="font-sans"
-          x="619"
-          y="82"
-          fontSize="76"
-          fontWeight="900"
-          textAnchor="middle"
-          textLength="521.5"
-          lengthAdjust="spacingAndGlyphs"
-          lang="ar"
-        >
-          حَـنِـيـنْ الشّـربِـيـنِـي
-        </text>
-        <text
-          className="font-sans"
-          x="650"
-          y="156"
-          fontSize="34"
-          fontWeight="800"
-          letterSpacing="2.2"
-          textAnchor="middle"
-        >
-          Haneen El-Sherbeny
-        </text>
-        <text
-          className="font-sans"
-          x="0"
-          y="322"
-          fontSize="29"
-          fontWeight="800"
-          letterSpacing={rtl ? 0 : 1.6}
-        >
-          {lines[0]}
-        </text>
-        <text
-          className="font-sans"
-          x={rtl ? 0 : 50}
-          y={rtl ? 362 : 350}
-          fontSize="29"
-          fontWeight="800"
-          letterSpacing={rtl ? 0 : 1.6}
-        >
-          {lines[1]}
-        </text>
-        <text
-          className="font-sans"
-          x="1000"
-          y="300"
-          fontSize="78"
-          fontWeight="900"
-          textAnchor="end"
-        >
-          20
-        </text>
-        <text
-          className="font-sans"
-          x="1000"
-          y="367"
-          fontSize="78"
-          fontWeight="900"
-          textAnchor="end"
-        >
-          26
-        </text>
+      <g fill="url(#lockup-pearl)" className="drop-shadow-[0_0_14px_rgba(201,168,255,0.35)]">
+        <g className="lockup-in" data-lockup="right" style={lockupDelay(560)}>
+          <text
+            className="font-sans"
+            x="619"
+            y="82"
+            fontSize="76"
+            fontWeight="900"
+            textAnchor="middle"
+            textLength="521.5"
+            lengthAdjust="spacingAndGlyphs"
+            lang="ar"
+          >
+            حَـنِـيـنْ الشّـربِـيـنِـي
+          </text>
+        </g>
+        <g className="lockup-in" data-lockup="left" style={lockupDelay(820)}>
+          <text
+            className="font-sans"
+            x="650"
+            y="156"
+            fontSize="34"
+            fontWeight="800"
+            letterSpacing="2.2"
+            textAnchor="middle"
+          >
+            Haneen El-Sherbeny
+          </text>
+        </g>
+      </g>
+
+      <g fill="#f5f0ff" className="drop-shadow-[0_0_9px_rgba(201,168,255,0.3)]">
+        <g className="lockup-in" data-lockup="up" style={lockupDelay(1080)}>
+          <text
+            className="font-sans"
+            x="0"
+            y="322"
+            fontSize="29"
+            fontWeight="800"
+            letterSpacing={rtl ? 0 : 1.6}
+          >
+            {lines[0]}
+          </text>
+        </g>
+        <g className="lockup-in" data-lockup="up" style={lockupDelay(1320)}>
+          <text
+            className="font-sans"
+            x={rtl ? 0 : 50}
+            y={rtl ? 362 : 350}
+            fontSize="29"
+            fontWeight="800"
+            letterSpacing={rtl ? 0 : 1.6}
+          >
+            {lines[1]}
+          </text>
+        </g>
+      </g>
+
+      <g fill="#e8d9ff" className="drop-shadow-[0_0_10px_rgba(201,168,255,0.32)]">
+        <g className="lockup-in" data-lockup="right" style={lockupDelay(1560)}>
+          <text
+            className="font-sans"
+            x="1000"
+            y="300"
+            fontSize="78"
+            fontWeight="900"
+            textAnchor="end"
+          >
+            20
+          </text>
+          <text
+            className="font-sans"
+            x="1000"
+            y="367"
+            fontSize="78"
+            fontWeight="900"
+            textAnchor="end"
+          >
+            26
+          </text>
+        </g>
       </g>
     </svg>
   )

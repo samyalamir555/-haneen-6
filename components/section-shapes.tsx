@@ -9,8 +9,8 @@ type ShapeProps = {
 
 function Shape({ className, delay = '0s', tilt = '0deg', children }: ShapeProps) {
   return (
-    <div aria-hidden="true" className={`pointer-events-none absolute ${className}`}>
-      <div className="origin-center scale-[0.68] opacity-70 md:scale-100 md:opacity-80">
+    <div aria-hidden="true" className={`pointer-events-none absolute -z-10 ${className}`}>
+      <div className="origin-center scale-[0.66] opacity-75 [filter:drop-shadow(0_18px_26px_rgba(5,3,12,0.6))] md:scale-100 md:opacity-90">
         <div className="bg-float" style={{ '--bg-delay': delay, '--bg-tilt': tilt } as CSSProperties}>
           {children}
         </div>
@@ -20,73 +20,6 @@ function Shape({ className, delay = '0s', tilt = '0deg', children }: ShapeProps)
 }
 
 /* ---------- objects ---------- */
-
-function StylusPen() {
-  return (
-    <svg viewBox="0 0 72 140" className="h-[132px] w-[68px] -rotate-[38deg]" fill="none">
-      <defs>
-        <linearGradient id="shPenCap" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#241356" />
-          <stop offset="0.42" stopColor="#c9a9ff" />
-          <stop offset="0.62" stopColor="#8d5cff" />
-          <stop offset="1" stopColor="#170e3a" />
-        </linearGradient>
-        <linearGradient id="shPenBody" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#1b1140" />
-          <stop offset="0.24" stopColor="#5b3ec9" />
-          <stop offset="0.46" stopColor="#f3ecff" />
-          <stop offset="0.62" stopColor="#b79cff" />
-          <stop offset="0.84" stopColor="#6c46e0" />
-          <stop offset="1" stopColor="#150c33" />
-        </linearGradient>
-        <linearGradient id="shPenCone" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#0d2550" />
-          <stop offset="0.4" stopColor="#63e4ff" />
-          <stop offset="0.66" stopColor="#d9f8ff" />
-          <stop offset="1" stopColor="#1c4f8f" />
-        </linearGradient>
-      </defs>
-      <ellipse cx="36" cy="132" rx="20" ry="5" fill="#63e4ff" opacity="0.18" />
-      <rect x="18" y="6" width="36" height="20" rx="10" fill="url(#shPenCap)" />
-      <rect x="15" y="24" width="42" height="60" rx="7" fill="url(#shPenBody)" />
-      <rect x="15" y="34" width="42" height="3.2" fill="#f6f0ff" opacity="0.4" />
-      <rect x="15" y="68" width="42" height="3.2" fill="#0a0520" opacity="0.35" />
-      <path d="M15 83 H57 L36 124 Z" fill="url(#shPenCone)" />
-      <path d="M31 116 L36 134 L41 116 Z" fill="#f1ecff" />
-      <path d="M36 126 V134" stroke="#0a0520" strokeWidth="1.2" opacity="0.5" />
-    </svg>
-  )
-}
-
-function LightBulb() {
-  return (
-    <svg viewBox="0 0 84 122" className="h-[104px] w-[72px]" fill="none">
-      <defs>
-        <radialGradient id="shBulbGlass" cx="0.36" cy="0.3" r="0.8">
-          <stop offset="0" stopColor="#ffffff" />
-          <stop offset="0.2" stopColor="#d9f8ff" />
-          <stop offset="0.5" stopColor="#63e4ff" />
-          <stop offset="0.82" stopColor="#2e7fc7" />
-          <stop offset="1" stopColor="#132a63" />
-        </radialGradient>
-        <linearGradient id="shBulbMetal" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#241356" />
-          <stop offset="0.45" stopColor="#b79cff" />
-          <stop offset="1" stopColor="#170e3a" />
-        </linearGradient>
-      </defs>
-      <circle cx="42" cy="46" r="36" fill="#63e4ff" opacity="0.16" />
-      <circle cx="42" cy="44" r="29" fill="url(#shBulbGlass)" opacity="0.9" />
-      <ellipse cx="32" cy="32" rx="6.5" ry="10" transform="rotate(-24 32 32)" fill="#ffffff" opacity="0.6" />
-      <path d="M33 47 C36 39 48 39 51 47" stroke="#fff2c2" strokeWidth="2.2" strokeLinecap="round" opacity="0.95" />
-      <rect x="38" y="62" width="8" height="10" fill="#8d5cff" opacity="0.55" />
-      <rect x="32" y="72" width="20" height="9" rx="3" fill="url(#shBulbMetal)" />
-      <rect x="31" y="81" width="22" height="7" rx="3.5" fill="url(#shBulbMetal)" opacity="0.85" />
-      <rect x="33" y="88" width="18" height="7" rx="3.5" fill="url(#shBulbMetal)" opacity="0.7" />
-      <rect x="37" y="95" width="10" height="7" rx="3.5" fill="#1b1140" />
-    </svg>
-  )
-}
 
 function Prism() {
   return (
@@ -146,36 +79,6 @@ function PictureFrame() {
   )
 }
 
-function DesignScreen() {
-  return (
-    <div style={{ perspective: '700px' }}>
-      <div
-        className="relative h-[58px] w-[86px] rounded-[9px] p-[5px]"
-        style={{
-          transform: 'rotateY(22deg) rotateX(-6deg)',
-          background: 'linear-gradient(150deg,#d9f8ff 0%,#63e4ff 32%,#8253ff 78%,#2a1364 100%)',
-          boxShadow:
-            '-5px 7px 0 0 rgba(23,14,58,0.9), -16px 20px 26px -10px rgba(99,228,255,0.55)',
-        }}
-      >
-        <div
-          className="relative h-full w-full overflow-hidden rounded-[5px]"
-          style={{ background: 'linear-gradient(160deg,#0d0720,#150d2e)' }}
-        >
-          <span className="absolute left-[7px] top-[7px] size-[13px] rounded-full bg-[linear-gradient(140deg,#63e4ff,#8253ff)]" />
-          <span className="absolute left-[25px] top-[9px] h-[3px] w-[34px] rounded-full bg-foreground/60" />
-          <span className="absolute left-[25px] top-[16px] h-[3px] w-[22px] rounded-full bg-aqua/60" />
-          <span className="absolute inset-x-[7px] bottom-[7px] h-[12px] rounded-[3px] bg-[linear-gradient(90deg,rgba(130,83,255,0.75),rgba(99,228,255,0.45))]" />
-        </div>
-      </div>
-      <div
-        className="mx-auto mt-[3px] h-[7px] w-[26px] rounded-b-[5px]"
-        style={{ background: 'linear-gradient(180deg,#b79cff,#3a2480)' }}
-      />
-    </div>
-  )
-}
-
 function ColorWheel() {
   return (
     <div className="relative size-[82px]">
@@ -230,132 +133,135 @@ function SwatchFan() {
 
 function PaperPlane() {
   return (
-    <svg viewBox="0 0 98 82" className="h-[74px] w-[88px]" fill="none">
+    <svg viewBox="0 0 98 82" className="h-[86px] w-[102px] -rotate-[6deg]" fill="none">
       <defs>
         <linearGradient id="shPlaneWing" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f4feff" />
-          <stop offset="0.45" stopColor="#63e4ff" />
-          <stop offset="1" stopColor="#3f79dd" />
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="0.32" stopColor="#b4f1ff" />
+          <stop offset="0.68" stopColor="#63e4ff" />
+          <stop offset="1" stopColor="#3a6fd8" />
         </linearGradient>
         <linearGradient id="shPlaneFold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#8d5cff" />
-          <stop offset="0.6" stopColor="#5b3ec9" />
-          <stop offset="1" stopColor="#1b1140" />
+          <stop offset="0" stopColor="#a965ff" />
+          <stop offset="0.55" stopColor="#6a44dd" />
+          <stop offset="1" stopColor="#170e3a" />
+        </linearGradient>
+        <linearGradient id="shPlaneShine" x1="0" y1="0" x2="1" y2="0.4">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.9" />
+          <stop offset="0.6" stopColor="#ffffff" stopOpacity="0.1" />
+          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <ellipse cx="50" cy="76" rx="26" ry="5" fill="#63e4ff" opacity="0.16" />
+      <ellipse cx="52" cy="77" rx="30" ry="5" fill="#05030c" opacity="0.5" />
+      <ellipse cx="52" cy="75" rx="24" ry="4" fill="#63e4ff" opacity="0.3" />
       <path d="M94 6 L6 34 L32 46 Z" fill="url(#shPlaneWing)" />
       <path d="M94 6 L32 46 L46 74 Z" fill="url(#shPlaneFold)" />
-      <path d="M94 6 L46 74 L52 48 Z" fill="#2a1364" opacity="0.55" />
-      <path d="M94 6 L32 46" stroke="#ffffff" strokeWidth="1" opacity="0.45" />
+      <path d="M94 6 L46 74 L52 48 Z" fill="#1b0f42" opacity="0.6" />
+      <path d="M91 9 L16 33 L31 42 Z" fill="url(#shPlaneShine)" opacity="0.75" />
+      <path d="M94 6 L32 46" stroke="#ffffff" strokeWidth="1.4" opacity="0.65" />
+      <path d="M90 8 L46 36" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" opacity="0.5" />
+      <path d="M94 6 L46 74" stroke="#e6fbff" strokeWidth="0.9" opacity="0.35" />
     </svg>
   )
 }
 
 function Envelope() {
   return (
-    <svg viewBox="0 0 104 82" className="h-[62px] w-[88px]" fill="none">
+    <svg viewBox="0 0 104 84" className="h-[70px] w-[98px]" fill="none">
       <defs>
         <linearGradient id="shEnvBody" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#b07dff" />
-          <stop offset="0.5" stopColor="#6a44dd" />
-          <stop offset="1" stopColor="#22124f" />
+          <stop offset="0" stopColor="#c9a9ff" />
+          <stop offset="0.34" stopColor="#8d5cff" />
+          <stop offset="0.74" stopColor="#4a2bb5" />
+          <stop offset="1" stopColor="#1b1140" />
+        </linearGradient>
+        <linearGradient id="shEnvGloss" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.8" />
+          <stop offset="0.55" stopColor="#ffffff" stopOpacity="0.12" />
+          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="shEnvFlap" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#ffffff" />
-          <stop offset="0.45" stopColor="#c9a9ff" />
+          <stop offset="0.42" stopColor="#e2d4ff" />
           <stop offset="1" stopColor="#7b52e8" />
         </linearGradient>
         <linearGradient id="shEnvCard" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#e6fbff" />
+          <stop offset="0" stopColor="#f2fdff" />
           <stop offset="1" stopColor="#8fd8f5" />
         </linearGradient>
+        <clipPath id="shEnvClip">
+          <rect x="6" y="18" width="92" height="54" rx="9" />
+        </clipPath>
       </defs>
-      <ellipse cx="52" cy="76" rx="34" ry="5" fill="#8253ff" opacity="0.22" />
-      <rect x="18" y="6" width="68" height="34" rx="6" fill="url(#shEnvCard)" opacity="0.75" />
+      <ellipse cx="52" cy="78" rx="34" ry="5" fill="#05030c" opacity="0.5" />
+      <ellipse cx="52" cy="76" rx="28" ry="4" fill="#8253ff" opacity="0.32" />
+      <rect x="18" y="6" width="68" height="34" rx="6" fill="url(#shEnvCard)" opacity="0.8" />
       <rect x="26" y="14" width="34" height="3" rx="1.5" fill="#5b3ec9" opacity="0.5" />
       <rect x="6" y="18" width="92" height="54" rx="9" fill="url(#shEnvBody)" />
+      <g clipPath="url(#shEnvClip)">
+        <path d="M-6 72 L34 10 L50 10 L10 72 Z" fill="url(#shEnvGloss)" opacity="0.45" />
+        <path d="M40 72 L80 10 L86 10 L46 72 Z" fill="url(#shEnvGloss)" opacity="0.2" />
+      </g>
       <path d="M15 22 H89 L52 50 Z" fill="url(#shEnvFlap)" />
-      <path d="M6 68 L38 44 L52 54 L66 44 L98 68 Z" fill="#0f0a26" opacity="0.32" />
-      <rect x="6" y="18" width="92" height="54" rx="9" stroke="#f2e9ff" strokeWidth="1" opacity="0.4" />
-      <circle cx="52" cy="52" r="5" fill="#63e4ff" opacity="0.9" />
-    </svg>
-  )
-}
-
-function Sparkle() {
-  return (
-    <svg viewBox="0 0 64 64" className="h-[54px] w-[54px]" fill="none">
-      <defs>
-        <linearGradient id="shSparkle" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f4feff" />
-          <stop offset="0.5" stopColor="#63e4ff" />
-          <stop offset="1" stopColor="#8253ff" />
-        </linearGradient>
-      </defs>
-      <path d="M32 3 L40 24 L61 32 L40 40 L32 61 L24 40 L3 32 L24 24 Z" fill="url(#shSparkle)" opacity="0.9" />
-      <path d="M32 3 L40 24 L32 32 Z" fill="#ffffff" opacity="0.45" />
-      <circle cx="32" cy="32" r="16" fill="#63e4ff" opacity="0.14" />
+      <path d="M15 22 H89" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" opacity="0.65" />
+      <path d="M6 68 L38 44 L52 54 L66 44 L98 68 Z" fill="#0f0a26" opacity="0.36" />
+      <rect x="6" y="18" width="92" height="54" rx="9" stroke="#f2e9ff" strokeWidth="1" opacity="0.45" />
+      <circle cx="52" cy="52" r="10" fill="#63e4ff" opacity="0.2" />
+      <circle cx="52" cy="52" r="5.5" fill="#63e4ff" />
+      <circle cx="50.4" cy="50.4" r="1.8" fill="#ffffff" opacity="0.85" />
     </svg>
   )
 }
 
 /* ---------- per-section compositions ---------- */
 
+const beside = 'top-1/2 -translate-y-1/2'
+
 export function AboutShapes() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-      <Shape className="left-4 top-3 md:left-12 md:top-6" delay="-2s" tilt="-2deg">
-        <StylusPen />
-      </Shape>
-      <Shape className="right-4 top-4 md:right-16 md:top-5" delay="-7s" tilt="3deg">
-        <Prism />
-      </Shape>
-      <Shape className="bottom-3 left-4 md:bottom-5 md:left-24" delay="-11s" tilt="2deg">
-        <LightBulb />
-      </Shape>
-    </div>
+    <Shape className={`left-full ${beside} ml-3 md:ml-8`} delay="-7s" tilt="3deg">
+      <Prism />
+    </Shape>
   )
 }
 
 export function WorkShapes() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-      <Shape className="left-4 top-4 md:left-16 md:top-8" delay="-4s" tilt="-3deg">
-        <PictureFrame />
-      </Shape>
-      <Shape className="right-3 top-4 md:right-14 md:top-6" delay="-9s" tilt="2deg">
-        <DesignScreen />
-      </Shape>
-    </div>
+    <Shape className={`left-full ${beside} ml-2 md:ml-8`} delay="-4s" tilt="-3deg">
+      <PictureFrame />
+    </Shape>
   )
 }
 
 export function ToolkitShapes() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-      <Shape className="left-4 top-3 md:left-14 md:top-5" delay="-3s" tilt="-2deg">
+    <>
+      <Shape className={`right-full ${beside} mr-2 md:mr-10`} delay="-3s" tilt="3deg">
         <ColorWheel />
       </Shape>
-      <Shape className="right-4 top-3 md:right-16 md:top-6" delay="-8s" tilt="3deg">
+      <Shape className={`left-full ${beside} ml-2 md:ml-10`} delay="-8s" tilt="-2deg">
         <SwatchFan />
       </Shape>
-    </div>
+    </>
   )
 }
 
 export function ContactShapes() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-      <Shape className="left-4 top-4 md:left-16 md:top-8" delay="-5s" tilt="-3deg">
-        <PaperPlane />
-      </Shape>
-      <Shape className="right-3 top-4 md:right-14 md:top-8" delay="-10s" tilt="2deg">
-        <Envelope />
-      </Shape>
-      <Shape className="bottom-2 left-6 md:bottom-4 md:left-32" delay="-13s" tilt="4deg">
-        <Sparkle />
-      </Shape>
-    </div>
+    <Shape className={`right-full ${beside} mr-2 md:mr-24`} delay="-6s" tilt="3deg">
+      <Envelope />
+    </Shape>
+  )
+}
+
+export function ContactActionShape() {
+  return (
+    <Shape
+      className="right-0 -top-16 lg:left-full lg:right-auto lg:top-1/2 lg:ml-10 lg:-translate-y-1/2"
+      delay="-11s"
+      tilt="-3deg"
+    >
+      <PaperPlane />
+    </Shape>
   )
 }

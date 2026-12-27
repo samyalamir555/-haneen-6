@@ -7,9 +7,10 @@ type RevealProps = {
   children: React.ReactNode
   className?: string
   delay?: number
+  from?: 'up' | 'left' | 'right'
 }
 
-export function Reveal({ children, className, delay = 0 }: RevealProps) {
+export function Reveal({ children, className, delay = 0, from = 'up' }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -40,6 +41,7 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
   return (
     <div
       ref={ref}
+      data-reveal={from}
       className={cn('reveal', className)}
       style={delay ? ({ '--reveal-delay': `${delay}ms` } as React.CSSProperties) : undefined}
     >

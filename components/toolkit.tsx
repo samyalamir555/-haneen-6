@@ -42,21 +42,23 @@ export function Toolkit() {
       id="toolkit"
       className="relative isolate scroll-mt-24 overflow-hidden py-24 md:py-32"
     >
-      <ToolkitShapes />
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="flex flex-col items-center gap-5 text-center">
-          <Reveal className="flex flex-col items-center gap-5">
+          <Reveal from="up" className="flex flex-col items-center gap-5">
             <p className="eyebrow">{copy.eyebrow}</p>
-            <h2 className="font-display uppercase leading-[0.9] tracking-[-0.02em]">
-              <ExtrudeText className="block text-[clamp(2rem,5.6vw,4.75rem)]">
-                {copy.headingTop}
-              </ExtrudeText>
-              <span className="text-outline mt-[0.22em] block italic text-[clamp(2rem,5.6vw,4.75rem)]">
-                {copy.headingBottom}
-              </span>
-            </h2>
+            <div className="relative">
+              <h2 className="font-display uppercase leading-[0.9] tracking-[-0.02em]">
+                <ExtrudeText className="block text-[clamp(2rem,5.6vw,4.75rem)]">
+                  {copy.headingTop}
+                </ExtrudeText>
+                <span className="text-outline mt-[0.22em] block italic text-[clamp(2rem,5.6vw,4.75rem)]">
+                  {copy.headingBottom}
+                </span>
+              </h2>
+              <ToolkitShapes />
+            </div>
           </Reveal>
-          <Reveal delay={100}>
+          <Reveal from="right" delay={140}>
             <p className="mx-auto max-w-md text-balance text-xs font-semibold uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">
               {copy.intro}
             </p>
@@ -68,7 +70,11 @@ export function Toolkit() {
             const compact = tool.apps.length > 1
             return (
               <li key={tool.name} className="h-full">
-                <Reveal delay={(index % 3) * 90} className="h-full">
+                <Reveal
+                  from={(['left', 'up', 'right'] as const)[index % 3]}
+                  delay={(index % 3) * 130}
+                  className="h-full"
+                >
                   <article className="group flex h-full flex-col gap-6 rounded-2xl border border-border bg-surface/60 p-6 backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:border-aqua/40 hover:shadow-[0_24px_60px_-30px_rgba(99,228,255,0.5)]">
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex items-center gap-2.5" aria-hidden="true">
