@@ -257,7 +257,7 @@ export function ContactShapes() {
 export function ContactActionShape() {
   return (
     <Shape
-      className="right-0 -top-16 md:left-full md:right-auto md:top-1/2 md:ml-10 md:-translate-y-1/2 lg:ml-[clamp(48px,calc(50vw-504px),112px)]"
+      className="right-0 -top-16 md:left-full md:right-auto md:top-1/2 md:ml-10 md:-translate-y-1/2 lg:ml-14 xl:ml-20"
       delay="-11s"
       tilt="-3deg"
     >
