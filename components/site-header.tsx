@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useI18n } from '@/components/language-provider'
-import { LanguageSwitcher } from '@/components/language-switcher'
 
 const navItems = [
   { id: 'top', href: '#top', key: 'home' },
@@ -147,7 +146,6 @@ export function SiteHeader() {
             >
               {dict.header.hire}
             </a>
-            <LanguageSwitcher tone={pillTone} />
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}

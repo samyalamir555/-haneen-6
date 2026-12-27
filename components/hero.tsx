@@ -5,7 +5,7 @@ import { HeroLockup } from '@/components/hero-lockup'
 import { useI18n } from '@/components/language-provider'
 
 export function Hero() {
-  const { dict, dir } = useI18n()
+  const { dict } = useI18n()
 
   return (
     <section id="top" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden">
@@ -21,7 +21,7 @@ export function Hero() {
 
         <div className="flex flex-1 items-center justify-center py-6 md:py-10">
           <div className="hero-rise relative w-full max-w-[74rem]">
-            <HeroLockup lines={dict.hero.lockup} rtl={dir === 'rtl'} />
+            <HeroLockup lines={dict.hero.lockup} />
           </div>
         </div>
 

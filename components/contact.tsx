@@ -79,25 +79,24 @@ export function Contact() {
       </div>
 
       <footer className="border-t border-border bg-[linear-gradient(100deg,#140c2e_0%,#120b2b_55%,#0e1430_100%)] shadow-[0_-1px_50px_-18px_rgba(99,228,255,0.3)]">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-7 text-[10px] font-bold uppercase tracking-[0.24em] text-foreground/65 sm:flex-row md:px-8">
-          <div className="flex flex-col items-center gap-3 sm:flex-row sm:gap-4">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2.5 px-5 py-3.5 text-[9px] font-bold uppercase tracking-[0.2em] text-foreground/65 sm:flex-row md:px-8">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             <p className="flex items-center gap-2 text-foreground">
               <span>© 2026</span>
-              <span lang="ar" dir="rtl" className="text-[14px] normal-case tracking-normal">
-                {copy.footerName}
-              </span>
+              <span className="text-[11px] tracking-normal">{copy.footerName}</span>
             </p>
             <a
               href="https://wa.me/201068154059"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-aqua px-4 py-2 text-[9px] font-extrabold uppercase tracking-[0.18em] text-ultra shadow-[0_10px_30px_-14px_rgba(99,228,255,0.8)] transition-colors hover:bg-foreground"
+              aria-label="Chat on WhatsApp"
+              className="inline-flex items-center gap-1.5 rounded-full border border-aqua/45 bg-aqua/10 px-3 py-1 text-[9px] font-extrabold uppercase tracking-[0.16em] text-aqua transition-colors hover:bg-aqua hover:text-background"
             >
-              <WhatsAppIcon className="size-3.5" />
-              <span dir="ltr">WhatsApp 010 6815 4059</span>
+              <WhatsAppIcon className="size-3" />
+              <span>WhatsApp</span>
             </a>
           </div>
-          <nav aria-label="Footer" className="flex items-center gap-7">
+          <nav aria-label="Footer" className="flex items-center gap-5">
             {footerLinks.map((link) => (
               <a key={link.href} href={link.href} className="transition-colors hover:text-aqua">
                 {link.label}
