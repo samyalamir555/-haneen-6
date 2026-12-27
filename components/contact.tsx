@@ -24,11 +24,11 @@ export function Contact() {
       className="relative isolate scroll-mt-24 overflow-hidden"
     >
       <div className="mx-auto flex max-w-7xl flex-col items-center px-5 pb-20 pt-24 text-center md:px-8 md:pb-24 md:pt-32">
-        <Reveal>
+        <Reveal from="up">
           <p className="eyebrow">{copy.eyebrow}</p>
         </Reveal>
 
-        <Reveal delay={90} className="mt-8">
+        <Reveal from="left" delay={120} className="mt-8">
           <div className="relative">
             <h2 className="font-display uppercase leading-[0.92] tracking-[-0.02em]">
               <ExtrudeText className="block text-[clamp(2.1rem,9.4vw,8.25rem)]">
@@ -42,13 +42,13 @@ export function Contact() {
           </div>
         </Reveal>
 
-        <Reveal delay={160}>
+        <Reveal from="right" delay={220}>
           <p className="mx-auto mt-7 max-w-xl text-balance text-sm font-semibold uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">
             {copy.body}
           </p>
         </Reveal>
 
-        <Reveal delay={220} className="mt-10 w-full">
+        <Reveal from="up" delay={300} className="mt-10 w-full">
           <div className="relative mx-auto flex w-full flex-col items-center justify-center gap-4 sm:w-fit sm:flex-row sm:flex-wrap">
             <a
               href={CV_PATH}

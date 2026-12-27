@@ -32,7 +32,7 @@ export function Work() {
   return (
     <section id="work" className="relative isolate scroll-mt-24 overflow-hidden py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <Reveal className="flex flex-col items-center gap-5 text-center">
+        <Reveal from="up" className="flex flex-col items-center gap-5 text-center">
           <p className="eyebrow">{copy.eyebrow}</p>
           <div className="relative">
             <h2 className="flex flex-col items-center font-display uppercase leading-[0.86] tracking-[-0.02em]">
@@ -49,7 +49,7 @@ export function Work() {
         </Reveal>
 
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-          <Reveal className="sm:col-span-2 lg:col-span-2">
+          <Reveal from="left" className="sm:col-span-2 lg:col-span-2">
             <WorkCard
               project={projects[0]}
               index={0}
@@ -61,7 +61,7 @@ export function Work() {
           </Reveal>
 
           <div className="grid gap-4 sm:col-span-2 sm:grid-cols-2 lg:col-span-1 lg:grid-cols-1 lg:grid-rows-2 lg:gap-5">
-            <Reveal delay={80} className="h-full">
+            <Reveal from="right" delay={120} className="h-full">
               <WorkCard
                 project={projects[1]}
                 index={1}
@@ -70,7 +70,7 @@ export function Work() {
                 className="aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[15rem]"
               />
             </Reveal>
-            <Reveal delay={160} className="h-full">
+            <Reveal from="right" delay={240} className="h-full">
               <WorkCard
                 project={projects[2]}
                 index={2}
@@ -82,7 +82,7 @@ export function Work() {
           </div>
 
           {projects.slice(3).map((project, i) => (
-            <Reveal key={project.title} delay={i * 90}>
+            <Reveal key={project.title} from={(['left', 'up', 'right'] as const)[i % 3]} delay={(i % 3) * 120}>
               <WorkCard
                 project={project}
                 index={i + 3}

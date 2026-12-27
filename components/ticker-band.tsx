@@ -3,12 +3,13 @@
 import { Sparkles } from 'lucide-react'
 import { Marquee } from '@/components/marquee'
 import { useI18n } from '@/components/language-provider'
+import { Reveal } from '@/components/reveal'
 
 export function TickerBand() {
   const { dict } = useI18n()
 
   return (
-    <div className="relative py-5">
+    <Reveal from="left" delay={200} className="relative overflow-hidden py-5">
       <Marquee duration={40}>
         {dict.ticker.map((item) => (
           <span
@@ -20,6 +21,6 @@ export function TickerBand() {
           </span>
         ))}
       </Marquee>
-    </div>
+    </Reveal>
   )
 }
