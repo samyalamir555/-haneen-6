@@ -67,16 +67,18 @@ export function Contact() {
               <Mail className="size-4" aria-hidden="true" />
               <span>{copy.email}</span>
             </a>
-            <a
-              href="https://wa.me/201099504763"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border px-8 py-4 text-xs font-extrabold uppercase tracking-[0.24em] text-foreground transition-colors hover:border-aqua hover:text-aqua sm:w-auto"
-            >
-              <WhatsAppIcon className="size-4" />
-              <span>{copy.whatsapp}</span>
-            </a>
-            <ContactActionShape />
+            <div className="relative w-full sm:w-auto">
+              <a
+                href="https://wa.me/201099504763"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border px-8 py-4 text-xs font-extrabold uppercase tracking-[0.24em] text-foreground transition-colors hover:border-aqua hover:text-aqua"
+              >
+                <WhatsAppIcon className="size-4" />
+                <span>{copy.whatsapp}</span>
+              </a>
+              <ContactActionShape />
+            </div>
           </div>
         </Reveal>
       </div>

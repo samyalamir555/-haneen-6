@@ -248,7 +248,7 @@ export function ToolkitShapes() {
 
 export function ContactShapes() {
   return (
-    <Shape className={`right-full ${beside} mr-2 md:mr-10`} delay="-6s" tilt="3deg">
+    <Shape className={`right-full ${beside} mr-2 md:mr-24`} delay="-6s" tilt="3deg">
       <Envelope />
     </Shape>
   )
@@ -257,7 +257,7 @@ export function ContactShapes() {
 export function ContactActionShape() {
   return (
     <Shape
-      className="right-0 -top-16 md:left-full md:right-auto md:top-1/2 md:ml-10 md:-translate-y-1/2 lg:ml-14 xl:ml-20"
+      className="right-0 -top-16 lg:left-full lg:right-auto lg:top-1/2 lg:ml-10 lg:-translate-y-1/2"
       delay="-11s"
       tilt="-3deg"
     >
