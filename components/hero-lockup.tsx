@@ -65,7 +65,7 @@ export function HeroLockup({ lines, rtl = false }: { lines: [string, string]; rt
       </defs>
 
       <g className="drop-shadow-[0_0_34px_rgba(160,120,255,0.26)]">
-        <g className="lockup-in" data-lockup="up" style={lockupDelay(60)}>
+        <g className="lockup-in" data-lockup="up" style={lockupDelay(100)}>
           {EXTRUDE_STEPS.map((step) => (
             <use
               key={step.dx}
@@ -79,7 +79,7 @@ export function HeroLockup({ lines, rtl = false }: { lines: [string, string]; rt
       </g>
 
       <g fill="url(#lockup-pearl)" className="drop-shadow-[0_0_14px_rgba(201,168,255,0.35)]">
-        <g className="lockup-in" data-lockup="right" style={lockupDelay(320)}>
+        <g className="lockup-in" data-lockup="right" style={lockupDelay(560)}>
           <text
             className="font-sans"
             x="619"
@@ -94,7 +94,7 @@ export function HeroLockup({ lines, rtl = false }: { lines: [string, string]; rt
             حَـنِـيـنْ الشّـربِـيـنِـي
           </text>
         </g>
-        <g className="lockup-in" data-lockup="left" style={lockupDelay(460)}>
+        <g className="lockup-in" data-lockup="left" style={lockupDelay(820)}>
           <text
             className="font-sans"
             x="650"
@@ -110,7 +110,7 @@ export function HeroLockup({ lines, rtl = false }: { lines: [string, string]; rt
       </g>
 
       <g fill="#f5f0ff" className="drop-shadow-[0_0_9px_rgba(201,168,255,0.3)]">
-        <g className="lockup-in" data-lockup="up" style={lockupDelay(600)}>
+        <g className="lockup-in" data-lockup="up" style={lockupDelay(1080)}>
           <text
             className="font-sans"
             x="0"
@@ -122,7 +122,7 @@ export function HeroLockup({ lines, rtl = false }: { lines: [string, string]; rt
             {lines[0]}
           </text>
         </g>
-        <g className="lockup-in" data-lockup="up" style={lockupDelay(720)}>
+        <g className="lockup-in" data-lockup="up" style={lockupDelay(1320)}>
           <text
             className="font-sans"
             x={rtl ? 0 : 50}
@@ -137,7 +137,7 @@ export function HeroLockup({ lines, rtl = false }: { lines: [string, string]; rt
       </g>
 
       <g fill="#e8d9ff" className="drop-shadow-[0_0_10px_rgba(201,168,255,0.32)]">
-        <g className="lockup-in" data-lockup="right" style={lockupDelay(840)}>
+        <g className="lockup-in" data-lockup="right" style={lockupDelay(1560)}>
           <text
             className="font-sans"
             x="1000"

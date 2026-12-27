@@ -15,7 +15,7 @@ export function Hero() {
       >
         <span
           className="hero-rise-left block"
-          style={{ '--rise-delay': '1000ms' } as React.CSSProperties}
+          style={{ '--rise-delay': '1600ms' } as React.CSSProperties}
         >
           {dict.hero.sideLabel}
         </span>
@@ -33,7 +33,7 @@ export function Hero() {
         <div className="flex flex-wrap items-center justify-between gap-5">
           <p
             className="hero-rise-left inline-flex items-center gap-2.5 rounded-full border border-border bg-surface/60 px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-foreground backdrop-blur"
-            style={{ '--rise-delay': '1100ms' } as React.CSSProperties}
+            style={{ '--rise-delay': '1800ms' } as React.CSSProperties}
           >
             <span aria-hidden="true" className="relative flex size-2">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-aqua opacity-60" />
@@ -45,7 +45,7 @@ export function Hero() {
           <a
             href="#about"
             className="hero-rise-right group inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.26em] text-muted-foreground transition-colors hover:text-foreground"
-            style={{ '--rise-delay': '1200ms' } as React.CSSProperties}
+            style={{ '--rise-delay': '2000ms' } as React.CSSProperties}
           >
             {dict.hero.scroll}
             <span className="grid size-9 place-items-center rounded-full border border-border transition-colors group-hover:border-aqua group-hover:text-aqua">
